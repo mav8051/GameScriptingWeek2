@@ -1,0 +1,14 @@
+set integer attempts = 0				// attempts counter
+set constant integer maxAttemps = 7			// max number of attempts allowed befor a game over
+set player_win = FALSE					// start game with player win status as false
+set integer guess					// the number the player enters
+
+
+Start myGame
+
+SEED random number generator based on current time by seconds
+
+WHILE attempts < 7 
+  
+
+  
