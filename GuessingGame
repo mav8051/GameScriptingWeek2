@@ -1,14 +1,48 @@
 set integer attempts = 0				// attempts counter
 set constant integer maxAttemps = 7			// max number of attempts allowed befor a game over
 set player_win = FALSE					// start game with player win status as false
-set integer guess					// the number the player enters
+set integer guess              // the number the player enters
 
 
 Start myGame
 
-SEED random number generator based on current time by seconds
+  SEED random number using random number generator and set to int randomNumber
 
-WHILE attempts < 7 
-  
+WHILE integer attempts < maxAttempts of 7
+  PRINT " Guess the number I am thinking of between 1 and 100, you get 7 attempts!"
 
-  
+  PROMPT "Enter your number (1-100)"
+
+  player INPUTS their guess
+
+  READ guess
+  Continue
+  IF guess is < 1 OR guess is > 100           //check if player entered a valid entry
+    THEN 
+      DISPLAY message "Where did you learn to read?! Let's try that again."
+      LOOP back to PROMPT "Enter your number (1-100)
+
+  ELSE
+
+    INCREMENT attempts by 1
+
+  IF guess = randomNumber
+THEN    
+  PRINT "Congratulations, you're a psychic!.... and I guess you win."
+  SET player_won to TRUE 
+
+  ELSE IF guess does not equal randomNumber
+THEN
+  PRINT "OOF, wrong answer, keep trying"
+  END IF
+
+END WHILE
+  IF player_won = FALSE 
+THEN
+  PRINT "Dang! Better luck next time."
+  END IF
+PROMPT "Do you want to play again? (yes/no)"
+  Read response
+UNTIL response = "no"
+
+END GAME
