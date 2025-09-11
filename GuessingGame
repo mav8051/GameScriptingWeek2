@@ -1,48 +1,52 @@
-set integer attempts = 0				// attempts counter
-set constant integer maxAttemps = 7			// max number of attempts allowed befor a game over
-set player_win = FALSE					// start game with player win status as false
-set integer guess              // the number the player enters
+set constant integer maxAttempts = 7			// max number of attempts allowed befor a game over
+set integer guess                      // the number the player enters
 
 
 Start myGame
+  set player_win = FALSE					        // start game with player win status as false
+  set integer attempts = 0				        // attempts counter
+  SEED random number using random number generator and set to integer randomNumber
 
-  SEED random number using random number generator and set to int randomNumber
-
-WHILE integer attempts < maxAttempts of 7
   PRINT " Guess the number I am thinking of between 1 and 100, you get 7 attempts!"
 
-  PROMPT "Enter your number (1-100)"
-
-  player INPUTS their guess
-
+WHILE integer attempts < maxAttempts            //check that counter is less than 7 after every loop
+  PRINT "You have" DISPLAY maxAttempts - attempts "left."                 //Display # of attempts left by sutracting attempts from maxAttempts
+  PROMPT "Enter your number (1-100)"                 //prompt for # and read response
+  allow player to INPUT their guess
   READ guess
-  Continue
-  IF guess is < 1 OR guess is > 100           //check if player entered a valid entry
-    THEN 
-      DISPLAY message "Where did you learn to read?! Let's try that again."
-      LOOP back to PROMPT "Enter your number (1-100)
 
-  ELSE
+  IF guess is < 1 OR guess is > 100 OR guess is not a numerical integer                  //check if player entered a valid integer, berate them if they failed!!!
+      THEN DISPLAY message "Where did you learn to read?! Let's try that again."
+      Continue to next loop                                                        // did not follow rules, loop
 
-    INCREMENT attempts by 1
+  ELSE IF guess does NOT= randomNumber                                  //wrong number, loop
+    THEN PRINT "OOF, wrong answer, keep trying"
+    INCREMENT integer attempts by 1
+    Continue to next loop
 
-  IF guess = randomNumber
-THEN    
-  PRINT "Congratulations, you're a psychic!.... and I guess you win."
-  SET player_won to TRUE 
+  ELSE IF guess = randomNumber
+    SET player_won to TRUE
 
-  ELSE IF guess does not equal randomNumber
-THEN
-  PRINT "OOF, wrong answer, keep trying"
   END IF
 
 END WHILE
-  IF player_won = FALSE 
-THEN
-  PRINT "Dang! Better luck next time."
-  END IF
-PROMPT "Do you want to play again? (yes/no)"
-  Read response
-UNTIL response = "no"
 
-END GAME
+IF player_won = FALSE                                      // player lost, replay?
+  THEN PRINT "Dang! Better luck next time chump."
+  PROMPT "Do you want to play again? (yes/no)"
+
+ELSE IF player_won = TRUE
+  PRINT "Congratulations, you're a psychic!.....and I guess you won."             //player won!, replay?
+  2nd line " Wanna give it another go Champ? (yes/no)"
+
+END IF
+
+wait for player response
+Read response
+
+IF response = "yes"                                    //start gamef again
+  START myGame
+
+ELSE IF response = "no"               //end game
+  END GAME
+END IF
