@@ -19,8 +19,8 @@ Start myGame
   PRINT " Guess the number I am thinking of between 1 and 100, you get 7 attempts!"
 
 WHILE integer attempts < maxAttempts            //check that counter is less than 7 after every loop
-  PRINT "You have" DISPLAY maxAttempts - attempts "left."                 //Display # of attempts left by sutracting attempts from maxAttempts
-  PROMPT "Enter your number (1-100)"                 //prompt for # and read response
+  PRINT "You have" DISPLAY maxAttempts - attempts "left."                 //Display # of attempts left by subtracting attempts from maxAttempts
+  PROMPT "Enter your number (1-100)"
   allow player to INPUT their guess
   READ guess
 
